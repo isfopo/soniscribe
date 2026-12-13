@@ -56,6 +56,7 @@
 		"esbuild@0.18.20": true
 	},
 	"dependencies": {
+		"@fontsource/dm-sans": "^5.3.1",
 		"better-sqlite3": "^13.2.0"
 	}
 }

@@ -1,0 +1,88 @@
+/*
+ * Alias layer — maps Blades' --pico-* variables to the project's bare theme
+ * variables (theme.css). Blades components then read our tokens while the
+ * vendored file stays byte-identical and updates remain copy-paste.
+ *
+ * Rules:
+ *   - Only alias a --pico-* var when theme.css defines the bare name; an alias
+ *     pointing at an undefined variable invalidates the computed value and
+ *     silently breaks Blades' styling.
+ *   - Lives in @layer theme, which is ordered after @layer blades, so these
+ *     definitions win over Blades' own :scope/:host defaults.
+ *   - The theme is dark-first and monotone; Blades' prefers-color-scheme light
+ *     values never win because this layer always overrides them.
+ */
+
+@layer theme {
+	:root {
+		/* typography */
+		--pico-font-family: var(--font-family-base);
+		--pico-font-weight: var(--font-weight-regular);
+		--pico-font-size: var(--font-size-base);
+		--pico-line-height: var(--line-height-body);
+
+		/* core color */
+		--pico-color: var(--color-text);
+		--pico-background-color: var(--color-background);
+		--pico-muted-color: var(--color-accent);
+
+		/* primary action (buttons, links) — black fill, white icon/text */
+		--pico-primary: var(--color-text);
+		--pico-primary-background: var(--color-button);
+		--pico-primary-border: var(--color-button);
+		--pico-primary-color: var(--color-icon);
+		--pico-primary-hover-background: var(--color-surface);
+		--pico-primary-inverse: var(--color-button-active);
+
+		/* surfaces */
+		--pico-card-background-color: var(--color-surface);
+
+		/* headings — Penpot has a single text color for all heading levels */
+		--pico-h1-color: var(--color-text);
+		--pico-h2-color: var(--color-text);
+		--pico-h3-color: var(--color-text);
+		--pico-h4-color: var(--color-text);
+		--pico-h5-color: var(--color-text);
+		--pico-h6-color: var(--color-text);
+
+		/* geometry */
+		--pico-spacing: var(--spacing-16);
+		--pico-border-radius: var(--radius-sm);
+
+		/* Monotone overrides — Penpot has no dedicated tokens for these, so each
+		 * maps to the nearest semantic grey (brand-neutral decision). Replaces
+		 * Blades' blue/slate accent palette everywhere it is visible. */
+
+		/* links & focus rings */
+		--pico-primary-hover: var(--color-accent);
+		--pico-primary-focus: var(--color-accent);
+		--pico-primary-underline: color-mix(in srgb, var(--color-text) 50%, transparent);
+		--pico-text-selection-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+
+		/* secondary actions (cancel/reset buttons) */
+		--pico-secondary: var(--color-accent);
+		--pico-secondary-background: var(--color-surface);
+		--pico-secondary-hover: var(--color-text);
+		--pico-secondary-hover-background: var(--color-background);
+		--pico-secondary-focus: var(--color-accent);
+		--pico-secondary-inverse: var(--color-text);
+		--pico-secondary-underline: color-mix(in srgb, var(--color-accent) 50%, transparent);
+
+		/* form controls */
+		--pico-form-element-background-color: var(--color-device);
+		--pico-form-element-active-background-color: var(--color-background);
+		--pico-form-element-selected-background-color: var(--color-surface);
+		--pico-form-element-border-color: var(--color-surface);
+		--pico-form-element-color: var(--color-text);
+		--pico-form-element-placeholder-color: var(--color-accent);
+		--pico-form-element-focus-color: var(--color-accent);
+
+		/* code */
+		--pico-code-background-color: var(--color-device);
+		--pico-code-color: var(--color-accent);
+
+		/* progress */
+		--pico-progress-background-color: var(--color-surface);
+		--pico-progress-color: var(--color-accent);
+	}
+}

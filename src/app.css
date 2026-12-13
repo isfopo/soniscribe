@@ -1,0 +1,19 @@
+/*
+ * CSS entry point — SoniScribe design foundation.
+ *
+ * Cascade layer order (first = lowest priority):
+ *   blades     vendored Blades CSS, byte-identical (vendor/blades.css)
+ *   theme      alias layer + Penpot token overrides (alias.css, theme.css)
+ *   components SoniScribe component styles (added as components land)
+ *   utilities  sparingly used helper classes (CUBE-style exceptions only)
+ *
+ * Because Blades is imported in its layered form, anything in `theme` or
+ * later beats it without specificity tricks.
+ */
+@layer blades, theme, components, utilities;
+
+@import './lib/styles/vendor/blades.css';
+@import './lib/styles/alias.css';
+@import './lib/styles/theme.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/600.css';

@@ -17,6 +17,8 @@ export default defineConfig(
 	svelte.configs.recommended,
 	prettier,
 	svelte.configs.prettier,
+	// eslint-plugin-storybook's flat config types lag eslint's Plugin type.
+	/** @type {import('eslint/config').Config} */ (storybook.configs['flat/recommended']),
 	{
 		languageOptions: {
 			parserOptions: { projectService: true },
