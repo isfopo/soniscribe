@@ -6,6 +6,7 @@
 	},
 	"include": [
 		"src",
+		"scripts/**/*.mjs",
 		".storybook/**/*.ts",
 		"vite.config.ts",
 		"prettier.config.js",

@@ -30,7 +30,6 @@
 		--pico-primary: var(--color-text);
 		--pico-primary-background: var(--color-button);
 		--pico-primary-border: var(--color-button);
-		--pico-primary-color: var(--color-icon);
 		--pico-primary-hover-background: var(--color-surface);
 		--pico-primary-inverse: var(--color-button-active);
 

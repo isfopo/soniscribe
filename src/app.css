@@ -12,7 +12,7 @@
  */
 @layer blades, theme, components, utilities;
 
-@import './lib/styles/vendor/blades.css';
+@import '@sveti/blades/css/layered/blades.layered.css';
 @import './lib/styles/alias.css';
 @import './lib/styles/theme.css';
 @import '@fontsource/dm-sans/400.css';
