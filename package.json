@@ -60,6 +60,7 @@
 	},
 	"dependencies": {
 		"@fontsource/dm-sans": "^5.3.1",
-		"better-sqlite3": "^13.2.0"
+		"better-sqlite3": "^13.2.0",
+		"wavesurfer.js": "^7.12.12"
 	}
 }

@@ -1,9 +1,10 @@
 ---
 id: T-004
 title: WaveSurfer.js audio engine
-status: Backlog
+status: In Progress
 assignee: []
 created_date: '2026-12-13T18:45:00Z'
+updated_date: '2026-12-16T00:39:00Z'
 labels: []
 milestone: m-1
 dependencies: []
